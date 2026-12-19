@@ -49,9 +49,27 @@ img, svg { display: block; }
 .top-in {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   height: 64px;
+  min-width: 0;
 }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.top-actions .btn { flex: 0 0 auto; }
+.top-actions .btn span { display: inline-block; line-height: 1; }
+
+.top-guide {
+  color: var(--text);
+  padding: 0 13px;
+}
+
+.top-guide svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--accent); }
 
 .brand {
   display: inline-flex;
@@ -82,32 +100,43 @@ img, svg { display: block; }
 
 .nav {
   display: flex;
-  gap: 22px;
+  align-items: center;
+  gap: 20px;
   margin-left: auto;
   font-size: 14.5px;
   color: var(--muted);
+  white-space: nowrap;
 }
+
+.nav + .top-actions { margin-left: 0; }
+.nav:last-child { margin-left: auto; }
 
 .nav a { transition: color .15s ease; }
 .nav a:hover { color: var(--text); }
 
 /* ---------- Buttons ---------- */
 
+svg { flex: 0 0 auto; }
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  height: 42px;
   border: 1px solid transparent;
   border-radius: 11px;
-  padding: 10px 16px;
+  padding: 0 16px;
   font: inherit;
   font-weight: 600;
   font-size: 14.5px;
+  line-height: 1;
   cursor: pointer;
   white-space: nowrap;
   transition: transform .06s ease, filter .15s ease, border-color .15s ease, background .15s ease;
 }
+
+.btn svg { width: 16px; height: 16px; flex: 0 0 16px; }
 
 .btn:active { transform: translateY(1px); }
 
@@ -127,8 +156,8 @@ img, svg { display: block; }
 
 .btn-ghost:hover { border-color: #33473b; background: rgba(255, 255, 255, .03); }
 
-.btn-sm { padding: 8px 14px; font-size: 14px; }
-.btn-lg { padding: 13px 22px; font-size: 15.5px; border-radius: 12px; }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; }
+.btn-lg { height: 48px; padding: 0 22px; font-size: 15.5px; border-radius: 12px; }
 .btn-block { width: 100%; }
 
 /* ---------- Hero ---------- */
@@ -784,13 +813,37 @@ code {
 
 /* ---------- Guide / Instruction ---------- */
 
-.top-actions {
+.guide-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-.top-guide svg { width: 16px; height: 16px; flex: 0 0 16px; color: var(--accent); }
+.guide-bar h2 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 2.8vw, 32px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.guide-bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.guide-toggle { flex: 0 0 auto; }
+.guide-toggle svg { width: 16px; height: 16px; flex: 0 0 16px; transition: transform .18s ease; color: var(--accent); }
+.guide-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.guide-wrap { margin-top: 14px; }
+.guide-wrap[hidden] { display: none; }
 
 .guide {
   list-style: none;
@@ -863,6 +916,8 @@ code {
   color: var(--accent);
 }
 
+.guide-note > span { min-width: 0; }
+
 .guide-note-warn {
   background: rgba(224, 168, 80, .07);
   border-color: rgba(224, 168, 80, .26);
@@ -896,7 +951,7 @@ code {
   color: var(--accent);
 }
 
-.gu-ico svg { width: 22px; height: 22px; }
+.gu-ico svg { width: 22px; height: 22px; flex: 0 0 22px; }
 
 .guide-update h3 { margin: 2px 0 10px; font-size: 18px; letter-spacing: -.015em; }
 .guide-update p { margin: 0 0 10px; color: #b9c6bd; font-size: 15px; line-height: 1.62; }
@@ -992,11 +1047,19 @@ code {
 @media (max-width: 760px) {
   .nav { display: none; }
   .top-in { justify-content: space-between; gap: 10px; }
+  .top-actions { margin-left: auto; }
+  .top-guide { padding: 0 10px; }
   .top-guide span { display: none; }
-  .top-guide { padding: 8px 10px; }
   .steps { grid-template-columns: 1fr; }
   .guide-step { padding: 18px 16px 20px; }
   .guide-update { flex-direction: column; gap: 12px; padding: 20px 16px; }
+}
+
+@media (max-width: 420px) {
+  .brand { font-size: 16px; gap: 8px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .top-actions { gap: 6px; }
+  .top-actions .btn-primary { padding: 0 11px; font-size: 13px; }
 }
 
 @media (max-width: 560px) {

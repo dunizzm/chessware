@@ -10,4 +10,27 @@
       el.setAttribute('rel', 'noopener noreferrer');
     }
   });
+
+  // Инструкция по умолчанию свёрнута; раскрывается кнопкой или переходом по якорю #how.
+  var toggle = document.getElementById('guide-toggle');
+  var body = document.getElementById('guide-body');
+  if (!toggle || !body) return;
+
+  function setOpen(open) {
+    body.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.querySelector('span').textContent = open ? 'Скрыть инструкцию' : 'Показать инструкцию';
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(body.hidden);
+  });
+
+  document.querySelectorAll('a[href="#how"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      setOpen(true);
+    });
+  });
+
+  if (location.hash === '#how') setOpen(true);
 })();
