@@ -28,7 +28,13 @@
       <a href="#price">Цена</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm btn-primary" data-buy href="#price">Купить — 199 ₽</a>
+    <div class="top-actions">
+      <a class="btn btn-sm btn-ghost top-guide" href="#how">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+        <span>Инструкция</span>
+      </a>
+      <a class="btn btn-sm btn-primary" data-buy href="#price">Купить — 199 ₽</a>
+    </div>
   </div>
 </header>
 
@@ -41,11 +47,11 @@
       <p class="lead">ChessWare смотрит на позицию, находит сильный ход и показывает, куда ходить, прямо поверх доски. Или играет за вас — по желанию.</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" data-buy href="#price">Купить за 199 ₽</a>
-        <a class="btn btn-ghost btn-lg" href="#how">Как это работает</a>
+        <a class="btn btn-ghost btn-lg" href="#how">Инструкция по установке</a>
       </div>
       <ul class="hero-points">
         <li>Оплата один раз — пользуетесь навсегда</li>
-        <li>Файл приходит сразу после оплаты на FunPay</li>
+        <li>Файл и доступ к обновлениям приходят в чат FunPay</li>
         <li>Работает в Tampermonkey и Violentmonkey</li>
       </ul>
     </div>
@@ -119,27 +125,115 @@
 
   <section id="how" class="wrap section">
     <div class="section-head">
-      <h2>Как начать</h2>
-      <p>Три шага, минут пять.</p>
+      <h2>Инструкция: как начать</h2>
+      <p>Подробно, шаг за шагом. Займёт минут пять.</p>
     </div>
-    <ol class="steps">
-      <li>
-        <span class="step-num">1</span>
-        <h3>Оплатите на FunPay</h3>
-        <p>Нажмите «Купить» и оплатите 199 ₽ удобным способом. Сразу после оплаты FunPay пришлёт файл скрипта в чат сделки.</p>
+
+    <ol class="guide">
+      <li class="guide-step">
+        <div class="guide-head">
+          <span class="step-num">1</span>
+          <h3>Оплатите на FunPay</h3>
+        </div>
+        <div class="guide-body">
+          <p>Нажмите «Купить» и оплатите <strong>199 ₽</strong> любым способом, который доступен на FunPay. После оплаты откроется чат сделки — <strong>все материалы придут туда</strong>.</p>
+          <p>В чате сделки вы получите:</p>
+          <ul class="guide-list">
+            <li>файл скрипта <code>chessware.user.js</code>;</li>
+            <li>ссылку на <strong>закрытую Telegram-группу</strong> — там лежат актуальная версия скрипта, обновления и поддержка.</li>
+          </ul>
+          <div class="guide-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2L11 20l3.5-5.5L21 4z"/><path d="M9 13.2 21 4"/></svg>
+            <span>Сразу вступите в Telegram-группу и закрепите её. Обновления скрипта выходят там: когда chess.com что-то меняет, свежая версия появляется в группе. Файл из чата FunPay — стартовая версия, актуальную всегда берите в Telegram.</span>
+          </div>
+          <div class="guide-note guide-note-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></svg>
+            <span><strong>Telegram в России заблокирован</strong> и без VPN не откроется. Чтобы зайти в группу, включите VPN на устройстве (или откройте ссылку через веб-версию в браузере с VPN). Если VPN нет — напишите продавцу в чат FunPay, он пришлёт актуальный файл скрипта напрямую.</span>
+          </div>
+        </div>
       </li>
-      <li>
-        <span class="step-num">2</span>
-        <h3>Установите Tampermonkey</h3>
-        <p>Расширение для Chrome, Edge, Firefox, Opera или Safari. Затем откройте полученный <code>chessware.user.js</code> — менеджер сам предложит установку.</p>
+
+      <li class="guide-step">
+        <div class="guide-head">
+          <span class="step-num">2</span>
+          <h3>Установите Tampermonkey</h3>
+        </div>
+        <div class="guide-body">
+          <p>Скрипт — это userscript, он работает внутри расширения-менеджера. Установите одно из них:</p>
+          <ul class="guide-list">
+            <li><strong>Tampermonkey</strong> — Chrome, Edge, Firefox, Opera, Safari (рекомендуем);</li>
+            <li><strong>Violentmonkey</strong> — Chrome, Edge, Firefox, Opera.</li>
+          </ul>
+          <p>Ссылку на расширение берите в официальном магазине вашего браузера (Chrome Web Store, Edge Add-ons, Firefox Add-ons). После установки закрепите иконку расширения на панели браузера.</p>
+          <div class="guide-note guide-note-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></svg>
+            <span>Если в Chrome расширение не ставится из магазина, включите в <code>chrome://extensions</code> «Режим разработчика» и установите распакованную версию — подробная инструкция есть в Telegram-группе.</span>
+          </div>
+        </div>
       </li>
-      <li>
-        <span class="step-num">3</span>
-        <h3>Откройте шахматы</h3>
-        <p>Зайдите в партию против бота на chess.com. В правом нижнем углу появится панель ChessWare: выберите режим и нажмите «Включить».</p>
+
+      <li class="guide-step">
+        <div class="guide-head">
+          <span class="step-num">3</span>
+          <h3>Добавьте скрипт в Tampermonkey</h3>
+        </div>
+        <div class="guide-body">
+          <p><strong>Автоматической установки не будет</strong> — при открытии файла менеджер ничего не предложит. Добавляем вручную:</p>
+          <ol class="guide-list guide-list-num">
+            <li>Нажмите на иконку Tampermonkey на панели браузера → <strong>«Создать новый скрипт…»</strong>.</li>
+            <li>Откроется редактор с шаблоном. Выделите всё (<code>Ctrl+A</code>) и удалите (<code>Backspace</code>).</li>
+            <li>Откройте файл <code>chessware.user.js</code> из чата FunPay любым текстовым редактором (Блокнот, VS Code) и скопируйте из него <strong>всё содержимое целиком</strong>.</li>
+            <li>Вставьте скопированное в редактор Tampermonkey (<code>Ctrl+V</code>).</li>
+            <li>Сохраните: <code>Ctrl+S</code> или «Файл → Сохранить». В списке скриптов появится <strong>ChessWare</strong> с зелёным переключателем — он должен быть включён.</li>
+          </ol>
+          <div class="guide-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor" stroke="none"/></svg>
+            <span>Важно: копировать нужно весь файл — от первой строки <code>// ==UserScript==</code> до последней. Если шапка потеряется, Tampermonkey не поймёт, на каком сайте запускать скрипт.</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="guide-step">
+        <div class="guide-head">
+          <span class="step-num">4</span>
+          <h3>Откройте chess.com и включите ChessWare</h3>
+        </div>
+        <div class="guide-body">
+          <p>Зайдите на <strong>chess.com</strong> и начните партию против бота (Play → Play Bots). В правом нижнем углу страницы появится тёмная панель <strong>ChessWare</strong>.</p>
+          <ol class="guide-list guide-list-num">
+            <li>В списке <strong>«Режим»</strong> выберите:
+              <ul>
+                <li><strong>«Подсказки»</strong> — скрипт рисует зелёную стрелку и подсвечивает клетки. Ход делаете вы сами.</li>
+                <li><strong>«Автоход»</strong> — скрипт ходит за вас.</li>
+              </ul>
+            </li>
+            <li>При желании настройте <strong>силу</strong>, <strong>время на ход</strong> и <strong>паузу</strong>.</li>
+            <li>Нажмите <strong>«Включить подсказки»</strong> (или «Включить автоход»).</li>
+          </ol>
+          <p>Первый запуск занимает несколько секунд — скрипт загружает необходимые файлы. Дальше всё работает из кеша. Панель можно перетаскивать за заголовок и сворачивать кнопкой «—».</p>
+          <div class="guide-note guide-note-warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".6" fill="currentColor" stroke="none"/></svg>
+            <span>Скрипт рассчитан на партии против ботов. В рейтинговых играх с людьми подсказки запрещены правилами chess.com — за это возможна блокировка аккаунта.</span>
+          </div>
+        </div>
       </li>
     </ol>
-    <p class="hint-line">Играете с людьми? Помните: использование подсказок в рейтинговых партиях запрещено правилами chess.com.</p>
+
+    <div class="guide-update">
+      <div class="gu-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.6 3.5L20 15"/><path d="M20 20v-5h-5"/></svg>
+      </div>
+      <div>
+        <h3>Как обновлять скрипт</h3>
+        <p>Обновления выходят в <strong>Telegram-группе</strong> (ссылка — в чате FunPay). Telegram в России заблокирован, поэтому для входа в группу нужен <strong>VPN</strong>; без него запросите свежий файл у продавца в чате FunPay. Когда появилась новая версия:</p>
+        <ol class="guide-list guide-list-num">
+          <li>Откройте Tampermonkey → ChessWare → вкладка <strong>«Редактор»</strong>.</li>
+          <li>Выделите весь код (<code>Ctrl+A</code>), удалите и вставьте новый файл целиком.</li>
+          <li>Сохраните (<code>Ctrl+S</code>) и обновите страницу chess.com.</li>
+        </ol>
+        <p>Настройки при этом сбрасываются на стандартные — их нужно выставить заново в панели. Не удаляйте старый скрипт из списка и не создавайте второй экземпляр: просто замените код.</p>
+      </div>
+    </div>
   </section>
 
   <section id="price" class="wrap section">
@@ -152,12 +246,11 @@
           <li>Режим «Подсказки» — стрелка и подсветка клеток</li>
           <li>Режим «Автоход» — ходит сам</li>
           <li>Настройка силы, времени на ход и паузы</li>
-          <li>Работает в браузере, без установки программ</li>
-          <li>Находит сильный ход за секунды</li>
+          <li>Закрытая Telegram-группа с обновлениями</li>
           <li>Обновления бесплатно</li>
         </ul>
         <a class="btn btn-primary btn-lg btn-block" data-buy href="#price">Оплатить на FunPay</a>
-        <p class="pay-note">Оплата проходит на FunPay. Файл скрипта выдаётся автоматически после оплаты.</p>
+        <p class="pay-note">Оплата проходит на FunPay. Файл скрипта и ссылка на Telegram-группу выдаются автоматически после оплаты.</p>
       </div>
       <div class="price-aside">
         <div class="aside-title">Что нужно</div>
@@ -182,8 +275,12 @@
     </div>
     <div class="faq">
       <details>
-        <summary>Куда вставлять скрипт?</summary>
-        <p>В Tampermonkey: «Создать новый скрипт», удалить шаблон, вставить содержимое <code>chessware.user.js</code>, сохранить (Ctrl+S). Либо просто открыть файл в браузере с установленным Tampermonkey — установка запустится автоматически.</p>
+        <summary>Куда вставлять скрипт? Менеджер сам предложит установку?</summary>
+        <p>Нет, автоматической установки не будет — Tampermonkey не предложит установить файл. Нужно вручную: Tampermonkey → «Создать новый скрипт…» → удалить шаблон → вставить всё содержимое <code>chessware.user.js</code> → сохранить (Ctrl+S). Подробно — в разделе <a href="#how">«Инструкция»</a>.</p>
+      </details>
+      <details>
+        <summary>Где брать обновления скрипта?</summary>
+        <p>В закрытой Telegram-группе, ссылка на неё приходит в чат FunPay вместе с файлом. Telegram в России заблокирован, поэтому для входа в группу нужен VPN. Если VPN нет — напишите продавцу в FunPay, он пришлёт актуальную версию файла напрямую.</p>
       </details>
       <details>
         <summary>Как переключить режим?</summary>
@@ -203,7 +300,7 @@
       </details>
       <details>
         <summary>Как получить скрипт после оплаты?</summary>
-        <p>FunPay автоматически выдаёт файл в чате сделки сразу после оплаты. Если что-то пошло не так — напишите продавцу в FunPay, ответим и поможем.</p>
+        <p>FunPay автоматически выдаёт файл и ссылку на Telegram-группу в чате сделки сразу после оплаты. Если что-то пошло не так — напишите продавцу в FunPay, ответим и поможем.</p>
       </details>
       <details>
         <summary>Есть возврат?</summary>
