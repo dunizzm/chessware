@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChessWare — подсказки и автоход для chess.com</title>
+  <meta name="description" content="ChessWare — скрипт для chess.com: показывает лучший ход стрелкой или играет за вас. 199 ₽ навсегда.">
+  <meta property="og:title" content="ChessWare — подсказки и автоход для chess.com">
+  <meta property="og:description" content="Лучший ход — на доске. Стрелкой. 199 ₽ навсегда.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322c55e'/%3E%3Cpath d='M14 50 19.2 37.8 11 31.8l1.4-5.2 14-10.8 4.4-5.6 3.6 5.4C41.6 19.4 46.4 28 46.4 37.6V50Z' fill='%2306170e'/%3E%3Crect x='13' y='50' width='38' height='5' rx='2' fill='%2306170e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 20 7.4 14.4 3.8 11.8l.6-2.6 6.2-4.8L12.6 2l1.6 2.4c3 1.8 5.2 5.8 5.2 10.2V20Z"/><rect x="4" y="20" width="16" height="2.4" rx="1.1"/></svg>
+      </span>
+      <span>ChessWare</span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как начать</a>
+      <a href="#price">Цена</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-primary" data-buy href="#price">Купить — 199 ₽</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">userscript для chess.com</div>
+      <h1>Лучший ход — на&nbsp;доске. <span class="accent">Стрелкой.</span></h1>
+      <p class="lead">ChessWare смотрит на позицию, считает её движком Stockfish 19 прямо в браузере и показывает, куда ходить. Или играет за вас — по желанию.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" data-buy href="#price">Купить за 199 ₽</a>
+        <a class="btn btn-ghost btn-lg" href="#how">Как это работает</a>
+      </div>
+      <ul class="hero-points">
+        <li>Оплата один раз — пользуетесь навсегда</li>
+        <li>Файл приходит сразу после оплаты на FunPay</li>
+        <li>Работает в Tampermonkey и Violentmonkey</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="panel-float">
+        <div class="pf-head">
+          <span class="pf-logo"><svg viewBox="0 0 24 24"><path d="M5 20 7.4 14.4 3.8 11.8l.6-2.6 6.2-4.8L12.6 2l1.6 2.4c3 1.8 5.2 5.8 5.2 10.2V20Z"/><rect x="4" y="20" width="16" height="2.4" rx="1.1"/></svg></span>
+          ChessWare
+          <span class="pf-dot"></span>
+        </div>
+        <div class="pf-body">Ход: <b>e2 → e4</b></div>
+        <div class="pf-meta">Stockfish 19 Lite · глубина 18 · +0.31</div>
+      </div>
+      <div class="board">
+        <span class="pc w" style="left:37.5%;top:87.5%"><svg viewBox="0 0 24 24"><use href="#pc-king"/></svg></span>
+        <span class="pc w" style="left:37.5%;top:75%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc w" style="left:50%;top:75%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc w" style="left:62.5%;top:75%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc b" style="left:37.5%;top:12.5%"><svg viewBox="0 0 24 24"><use href="#pc-king"/></svg></span>
+        <span class="pc b" style="left:25%;top:25%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc b" style="left:50%;top:25%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc b" style="left:62.5%;top:25%"><svg viewBox="0 0 24 24"><use href="#pc-pawn"/></svg></span>
+        <span class="pc w" style="left:50%;top:50%"><svg viewBox="0 0 24 24"><use href="#pc-knight"/></svg></span>
+        <svg class="arrow" viewBox="0 0 8 8" preserveAspectRatio="none">
+          <rect x="4" y="6" width="1" height="1" fill="#22c55e" fill-opacity=".18"/>
+          <rect x="4" y="4" width="1" height="1" fill="#22c55e" fill-opacity=".32"/>
+          <line x1="4.5" y1="6.35" x2="4.5" y2="4.6" stroke="#22c55e" stroke-width=".14" stroke-linecap="round"/>
+          <polygon points="4.5,4.2 4.22,4.72 4.78,4.72" fill="#22c55e"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap section">
+    <div class="section-head">
+      <h2>Что умеет</h2>
+      <p>Один маленький скрипт. Никаких установок, серверов и аккаунтов.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><path d="M11 5h8v8"/></svg>
+        </div>
+        <h3>Подсказка стрелками</h3>
+        <p>ChessWare считает ход и рисует поверх доски зелёную стрелку с подсветкой клеток. Ход делаете вы — скрипт ничего не трогает.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12Z"/></svg>
+        </div>
+        <h3>Автоход</h3>
+        <p>Тот же расчёт, но ход выполняется сам: с настраиваемой паузой, силой игры и временем на ход.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+        </div>
+        <h3>Stockfish 19 Lite</h3>
+        <p>Движок работает через WebAssembly в вашем браузере. Ничего не уходит на сторонние серверы, первая загрузка ~1.8 МБ кешируется.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 8.8c-2.1 0-3.8 1.5-5.4 3.2-1.6 1.7-3.3 3.2-5.4 3.2a3.2 3.2 0 0 1 0-6.4c2.1 0 3.8 1.5 5.4 3.2 1.6 1.7 3.3 3.2 5.4 3.2a3.2 3.2 0 0 0 0-6.4z"/></svg>
+        </div>
+        <h3>199 ₽ навсегда</h3>
+        <p>Без подписок и продлений. Одна оплата — скрипт ваш, обновления бесплатно.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <div class="section-head">
+      <h2>Как начать</h2>
+      <p>Три шага, минут пять.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-num">1</span>
+        <h3>Оплатите на FunPay</h3>
+        <p>Нажмите «Купить» и оплатите 199 ₽ удобным способом. Сразу после оплаты FunPay пришлёт файл скрипта в чат сделки.</p>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <h3>Установите Tampermonkey</h3>
+        <p>Расширение для Chrome, Edge, Firefox, Opera или Safari. Затем откройте полученный <code>chessware.user.js</code> — менеджер сам предложит установку.</p>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <h3>Откройте шахматы</h3>
+        <p>Зайдите в партию против бота на chess.com. В правом нижнем углу появится панель ChessWare: выберите режим и нажмите «Включить».</p>
+      </li>
+    </ol>
+    <p class="hint-line">Играете с людьми? Помните: использование движка в рейтинговых партиях запрещено правилами chess.com.</p>
+  </section>
+
+  <section id="price" class="wrap section">
+    <div class="price-card">
+      <div class="price-main">
+        <div class="eyebrow">полная версия</div>
+        <h2>ChessWare</h2>
+        <div class="price"><span class="amount">199 ₽</span><span class="once">один раз · навсегда</span></div>
+        <ul class="checks">
+          <li>Режим «Подсказки» — стрелка и подсветка клеток</li>
+          <li>Режим «Автоход» — ходит сам</li>
+          <li>Stockfish 19 Lite (WASM) + резервный движок</li>
+          <li>Настройка силы, времени на ход и паузы</li>
+          <li>Обновления бесплатно</li>
+        </ul>
+        <a class="btn btn-primary btn-lg btn-block" data-buy href="#price">Оплатить на FunPay</a>
+        <p class="pay-note">Оплата проходит на FunPay. Файл скрипта выдаётся автоматически после оплаты.</p>
+      </div>
+      <div class="price-aside">
+        <div class="aside-title">Что нужно</div>
+        <ul class="plain">
+          <li>Браузер для ПК</li>
+          <li>Tampermonkey или Violentmonkey</li>
+          <li>Аккаунт chess.com</li>
+        </ul>
+        <div class="aside-title">Чего не нужно</div>
+        <ul class="plain">
+          <li>Устанавливать программы</li>
+          <li>Регистрироваться на сайте</li>
+          <li>Сообщать пароль от chess.com</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <div class="section-head">
+      <h2>Вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Куда вставлять скрипт?</summary>
+        <p>В Tampermonkey: «Создать новый скрипт», удалить шаблон, вставить содержимое <code>chessware.user.js</code>, сохранить (Ctrl+S). Либо просто открыть файл в браузере с установленным Tampermonkey — установка запустится автоматически.</p>
+      </details>
+      <details>
+        <summary>Как переключить режим?</summary>
+        <p>В панели ChessWare есть выпадающий список «Режим»: «Подсказки» рисует стрелку и не делает ход, «Автоход» выполняет ход сам. Переключение можно делать на лету, в том числе во время партии.</p>
+      </details>
+      <details>
+        <summary>Это работает на телефоне?</summary>
+        <p>Скрипт рассчитан на настольный браузер с Tampermonkey. На мобильных расширения с userscript-ами, как правило, недоступны.</p>
+      </details>
+      <details>
+        <summary>Скрипт видит мои пароли или данные?</summary>
+        <p>Нет. Скрипт читает только позицию на доске chess.com и работает локально в вашем браузере: движок считается на вашем устройстве, наружу ничего не отправляется.</p>
+      </details>
+      <details>
+        <summary>Могут ли забанить аккаунт?</summary>
+        <p>В партиях против ботов — нет. В рейтинговых играх с людьми использование подсказок и движка запрещено правилами chess.com, и за это возможна блокировка. Ответственность за использование лежит на вас.</p>
+      </details>
+      <details>
+        <summary>Как получить скрипт после оплаты?</summary>
+        <p>FunPay автоматически выдаёт файл в чате сделки сразу после оплаты. Если что-то пошло не так — напишите продавцу в FunPay, ответим и поможем.</p>
+      </details>
+      <details>
+        <summary>Есть возврат?</summary>
+        <p>Цифровой товар возврату не подлежит, если скрипт работает. Если он не запускается на вашем браузере — напишите в FunPay, поможем решить или вернём деньги. Подробнее — в разделе «Возврат и оплата».</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 20 7.4 14.4 3.8 11.8l.6-2.6 6.2-4.8L12.6 2l1.6 2.4c3 1.8 5.2 5.8 5.2 10.2V20Z"/><rect x="4" y="20" width="16" height="2.4" rx="1.1"/></svg>
+      </span>
+      <span>ChessWare</span>
+    </div>
+    <nav class="foot-links">
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Условия использования</a>
+      <a href="refund.html">Возврат и оплата</a>
+    </nav>
+    <p>Не связан с chess.com. Используйте ответственно.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pc-pawn" viewBox="0 0 24 24">
+      <circle cx="12" cy="6.9" r="3.1"/>
+      <path d="M9.6 10.2h4.8c0 2 .6 3.4 2.4 5.2 1.6 1.5 2.2 2.4 2.2 4.4H5c0-2 .6-2.9 2.2-4.4 1.8-1.8 2.4-3.2 2.4-5.2z"/>
+      <rect x="4.4" y="19" width="15.2" height="2.4" rx="1.1"/>
+    </symbol>
+    <symbol id="pc-king" viewBox="0 0 24 24">
+      <rect x="10.9" y="1.2" width="2.2" height="6.2" rx=".6"/>
+      <rect x="8.9" y="3.2" width="6.2" height="2.2" rx=".6"/>
+      <path d="M7.2 10.4h9.6c0 2.6.8 4.2 2.4 6 1.1 1.3 1.6 2.2 1.6 3.4H3.2c0-1.2.5-2.1 1.6-3.4 1.6-1.8 2.4-3.4 2.4-6z"/>
+      <rect x="2.6" y="19.2" width="18.8" height="2.4" rx="1.1"/>
+    </symbol>
+    <symbol id="pc-knight" viewBox="0 0 24 24">
+      <path d="M5.2 18.8 7.4 14.2 3.8 11.6l.6-2.4 6.2-4.8L12.5 1.9l1.6 2.4c3.1 1.8 5.3 5.8 5.3 10.2v4.3Z"/>
+      <rect x="4" y="19.2" width="16" height="2.4" rx="1.1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
